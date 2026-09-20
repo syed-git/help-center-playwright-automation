@@ -1,4 +1,4 @@
-import { Locator, Page } from "playwright/test";
+import { Page } from "playwright/test";
 import { BasePage } from "../base-page";
 import { expect } from '../../support/hooks';
 import translation from "../../test-date/translation";

@@ -22,6 +22,7 @@ export class Chatbot extends BasePage {
   async validatetConversation(flow: string, language: string): Promise<void> {
 
     // get the test data file based on flow and language
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const conversation = require(`../../test-date/${language}/${flow.toLowerCase()}_flow`).default;
 
     // get the inputs from test data file
@@ -32,7 +33,7 @@ export class Chatbot extends BasePage {
       const inputType = chat.inputType;
 
       // get the count of bot responses
-      let lastCount = await this.botMessage.count();
+      const lastCount = await this.botMessage.count();
 
       console.log(`Sending message to bot:\n\t ${user}`);
       if (inputType !== undefined && inputType === 'type') {
@@ -61,7 +62,7 @@ export class Chatbot extends BasePage {
           if (currentCount !== lastCount + 2) {
             throw new Error(`expected 2 response for message: ${user} but found ${currentCount - lastCount}`)
           }
-        } catch(error) {
+        } catch {
           throw new Error(`bot did not respond within 90 seconds for message: ${user}`)
         }
       }
