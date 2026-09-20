@@ -1,0 +1,17 @@
+{
+    "swift_payments":{
+        "baseUrl": "https://help-center-hub.onrender.com/swift",
+        "users": [
+            { "userName": "user1", "password": "Swift@123" },
+            { "userName": "user2", "password": "Swift@123" }
+        ]
+    },
+    "avengers_hub": {
+        "baseUrl": "https://help-center-hub.onrender.com/avengers",
+        "users": [
+            { "userName": "agent1", "password": "Avengers@123" },
+            { "userName": "agent2", "password": "Avengers@123" },
+            { "userName": "agent3", "password": "Avengers@123" }
+        ]
+    }
+}

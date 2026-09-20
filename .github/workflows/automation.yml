@@ -1,0 +1,89 @@
+name: Helpcenter Automations Tests
+
+on:
+  schedule:
+  # Run every day at 8:00 PM Central Time
+  - cron: '0 18 * * *'
+    timezone: "America/Chicago"
+
+  # Allows you to run it manually from Github
+  workflow_dispatch:
+
+jobs:
+  tests-chrome:
+    name: helpcenter-automation-tests-chrome
+    runs-on: ubuntu-latest
+    env:
+      HEADLESS: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install
+      - name: Run all automation tests in chrome
+        run: npm run test -- --tags "@Regression"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: reports/dashboard/
+
+  tests-firefox:
+    name: helpcenter-automation-tests-firefox
+    needs: tests-chrome
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    env:
+      HEADLESS: true
+      BROWSER: 'firefox'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install
+      - name: Run all automation tests in firefox
+        run: npm run test -- --tags "@Regression"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-firefox
+          path: reports/dashboard/
+
+  tests-msedge:
+    name: helpcenter-automation-tests-msedge
+    needs: tests-firefox
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    env:
+      HEADLESS: true
+      BROWSER: 'edge'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install
+      - name: Run all automation tests in msedge
+        run: npm run test -- --tags "@Regression"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-msedge
+          path: reports/dashboard/
