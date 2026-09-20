@@ -1,4 +1,4 @@
-import { When, Given } from "@cucumber/cucumber";
+import { When } from "@cucumber/cucumber";
 import { Chatbot } from "../../pages/swift-payments/chatbot";
 import { CustomWorld } from "../../support/world";
 

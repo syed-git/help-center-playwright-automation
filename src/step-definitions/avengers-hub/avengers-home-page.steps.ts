@@ -38,7 +38,7 @@ When(/^agent(?: (\d+))? closes the page$/, async function (this: CustomWorld, ag
   await agentPage.close();
 });
 
-When("agent {int} transfers the conversation to agent {int}", async function (this: CustomWorld, senderIndex: number, receiverIndex: number) {
+When("agent {int} transfers the conversation to agent {int}", async function (this: CustomWorld, senderIndex: number) {
   const agentPage = await this.getAgentPage(senderIndex);
   const homePage = new AvengersHomePage(agentPage);
   await homePage.transferConversation(this.avengersHubLoggedInAgent);
