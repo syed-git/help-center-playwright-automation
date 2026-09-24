@@ -2,6 +2,8 @@ import { After, Before, setDefaultTimeout, Status } from "@cucumber/cucumber";
 import { chromium, firefox, webkit } from "@playwright/test";
 import { CustomWorld } from "./world";
 import { expect as baseExpect} from '@playwright/test'
+import { LoginPage } from "../pages/swift-payments/login-page";
+import { AvengersLoginPage } from "../pages/avengers-hub/avengers-login-page";
 export const expect = baseExpect.configure({timeout: 90000});
 setDefaultTimeout(120 * 1000); // Set default timeout to 60 seconds
 
@@ -72,6 +74,28 @@ After(async function (this: CustomWorld, scenario) {
       this.attach(`📷 Failure — ${scenario.pickle.name}_page2`, "text/plain");
       this.attach(screenshot, "image/png");
     }
+    if (this.page) {
+      console.log(`Scenario has failed, hence logging out from swift payments.....`);
+      const loginPage = new LoginPage(this.page);
+      await loginPage.logout();
+      console.log(`logout from swift payments was successfull...`);
+    }
+    if (scenario.pickle.tags.some(tag => tag.name === '@AvengersHub')) {
+      if (this.page1) {
+        console.log(`Scenario has failed, hence logging out from avengers hub for agent 1.....`);
+        const loginPage = new AvengersLoginPage(this.page1);
+        await loginPage.logout();
+        console.log(`logout from avengers hub for agent 1 was successfull...`);
+      }
+      if (this.page2) {
+        console.log(`Scenario has failed, hence logging out from avengers hub for agent 2.....`);
+        const loginPage = new AvengersLoginPage(this.page2);
+        await loginPage.logout();
+        console.log(`logout from avengers hub for agent 2 was successfull...`);
+      }
+      
+    }
+
   }
   if (!process.env.LEAVE_BROWSER_OPEN || process.env.LEAVE_BROWSER_OPEN.toLowerCase() !== "true") {
     await this.page?.close();
