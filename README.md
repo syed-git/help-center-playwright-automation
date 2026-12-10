@@ -1,6 +1,6 @@
 # Help Center Playwright Automation
 
-This project is a BDD test automation framework for the Help Center application,
+This project iss a BDD test automation framework for the Help Center application,
 built with Cucumber, Playwright, TypeScript, and the Page Object Model.
 
 It provides:
